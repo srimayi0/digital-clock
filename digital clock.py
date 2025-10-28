@@ -4,20 +4,20 @@ from time import strftime, sleep
 from datetime import datetime, timedelta
 import threading
 
-# ------------------- WINDOW -------------------
+
 win = Tk()
-win.title("🕒 Digital Clock – Simplified Edition")
+win.title("Digital Clock – Simplified Edition")
 win.geometry("700x500")
 win.resizable(False, False)
 win.config(bg="white")
 
-# ------------------- GLOBAL VARIABLES -------------------
+
 running = False
 countdown_active = False
 stopwatch_running = False
 stopwatch_counter = 0
 
-# ------------------- CLOCK -------------------
+
 def update_time():
     hr = strftime('%I')
     minute = strftime('%M')
@@ -28,7 +28,7 @@ def update_time():
     date_label.config(text=date)
     clock_label.after(1000, update_time)
 
-# ------------------- THEMES -------------------
+
 def set_theme(theme):
     if theme == "Dark":
         win.config(bg="black")
@@ -39,7 +39,7 @@ def set_theme(theme):
         clock_label.config(bg="white", fg="black")
         date_label.config(bg="white", fg="gray20")
 
-# ------------------- ALARM -------------------
+
 def set_alarm():
     alarm_time = alarm_entry.get().strip()
     if not alarm_time:
@@ -56,7 +56,7 @@ def set_alarm():
     t = threading.Thread(target=check_alarm)
     t.start()
 
-# ------------------- STOPWATCH -------------------
+
 def start_stopwatch():
     global stopwatch_running
     stopwatch_running = True
@@ -79,7 +79,7 @@ def run_stopwatch():
         stopwatch_label.config(text=time_str)
         stopwatch_label.after(1000, run_stopwatch)
 
-# ------------------- COUNTDOWN -------------------
+
 def start_countdown():
     global countdown_active
     countdown_active = True
@@ -104,7 +104,7 @@ def stop_countdown():
     countdown_active = False
     countdown_label.config(text="00:00")
 
-# ------------------- UI TABS -------------------
+
 tab_control = ttk.Notebook(win)
 
 tab1 = Frame(tab_control)
@@ -118,7 +118,7 @@ tab_control.add(tab3, text="Stopwatch")
 tab_control.add(tab4, text="Countdown")
 tab_control.pack(expand=1, fill="both")
 
-# ------------------- TAB 1: CLOCK -------------------
+
 clock_label = Label(tab1, text="00:00:00", font=("Arial", 60, "bold"), bg="white", fg="black")
 clock_label.pack(pady=50)
 date_label = Label(tab1, text="", font=("Arial", 16), bg="white", fg="gray20")
@@ -129,20 +129,20 @@ Button(tab1, text="Light Theme", command=lambda: set_theme("Light")).pack(side=R
 
 update_time()
 
-# ------------------- TAB 2: ALARM -------------------
+
 Label(tab2, text="Enter Alarm Time (HH:MM:SS AM/PM):", font=("Arial", 14)).pack(pady=20)
 alarm_entry = Entry(tab2, font=("Arial", 14))
 alarm_entry.pack(pady=10)
 Button(tab2, text="Set Alarm", command=set_alarm).pack(pady=10)
 
-# ------------------- TAB 3: STOPWATCH -------------------
+
 stopwatch_label = Label(tab3, text="00:00:00", font=("Arial", 40))
 stopwatch_label.pack(pady=50)
 Button(tab3, text="Start", command=start_stopwatch).pack(side=LEFT, padx=40)
 Button(tab3, text="Stop", command=stop_stopwatch).pack(side=LEFT, padx=40)
 Button(tab3, text="Reset", command=reset_stopwatch).pack(side=LEFT, padx=40)
 
-# ------------------- TAB 4: COUNTDOWN -------------------
+
 Label(tab4, text="Enter Time in Seconds:", font=("Arial", 14)).pack(pady=20)
 countdown_entry = Entry(tab4, font=("Arial", 14))
 countdown_entry.pack(pady=10)
@@ -151,5 +151,5 @@ countdown_label.pack(pady=20)
 Button(tab4, text="Start", command=start_countdown).pack(side=LEFT, padx=60)
 Button(tab4, text="Stop", command=stop_countdown).pack(side=LEFT, padx=60)
 
-# ------------------- MAIN LOOP -------------------
+
 win.mainloop()
